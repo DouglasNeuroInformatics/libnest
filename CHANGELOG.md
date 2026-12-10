@@ -1,5 +1,15 @@
 # Changelog
 
+## [11.1.0](https://github.com/DouglasNeuroInformatics/libnest/compare/v11.0.0...v11.1.0) (2026-12-10)
+
+### Features
+
+* **crypto:** mix an optional HASH_PEPPER into password hashes ([9a3f6a5](https://github.com/DouglasNeuroInformatics/libnest/commit/9a3f6a5b2da29ede4935b931f2070daf762e763b)), closes [DouglasNeuroInformatics/OpenDataCapture#2021](https://github.com/DouglasNeuroInformatics/OpenDataCapture/issues/2021)
+
+### Bug Fixes
+
+* **crypto:** compare password hashes in constant time and reject malformed ones ([b19b252](https://github.com/DouglasNeuroInformatics/libnest/commit/b19b2521bd5f4dffdebffbbed3a42a9b935213be))
+
 ## [11.0.0](https://github.com/DouglasNeuroInformatics/libnest/compare/v10.0.0...v11.0.0) (2026-11-18)
 
 ### ⚠ BREAKING CHANGES
