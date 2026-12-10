@@ -196,6 +196,10 @@ describe('AppFactory', () => {
           });
         });
 
+        it('should provide the CryptoService with no pepper when HASH_PEPPER is not set', () => {
+          expect(moduleRef.get(CryptoService)).toHaveProperty('pepper', undefined);
+        });
+
         it('should not call the delay middleware by default', () => {
           expect(delay).not.toHaveBeenCalled();
         });
@@ -224,6 +228,7 @@ describe('AppFactory', () => {
         beforeAll(async () => {
           vi.stubEnv('API_RESPONSE_DELAY', '10');
           vi.stubEnv('DANGEROUSLY_DISABLE_PBKDF2_ITERATION', 'true');
+          vi.stubEnv('HASH_PEPPER', '9d2b7f4a1c6e8035b2d4f6a8c0e1b3d5');
           vi.stubEnv('NODE_ENV', 'development');
           configureMiddleware = vi.fn();
           moduleRef = await createModuleRef({ configureMiddleware });
@@ -234,6 +239,12 @@ describe('AppFactory', () => {
             pbkdf2Params: {
               iterations: 1
             }
+          });
+        });
+
+        it('should provide the CryptoService with the pepper from HASH_PEPPER', () => {
+          expect(moduleRef.get(CryptoService)).toMatchObject({
+            pepper: '9d2b7f4a1c6e8035b2d4f6a8c0e1b3d5'
           });
         });
 
