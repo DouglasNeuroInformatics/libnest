@@ -14,6 +14,16 @@ export const $BaseEnv = z.object({
   API_RESPONSE_DELAY: $NumberLike.pipe(z.number().positive().int()).optional(),
   DANGEROUSLY_DISABLE_PBKDF2_ITERATION: $BooleanLike.optional(),
   DEBUG: $BooleanLike.optional(),
+  /**
+   * An optional secret, at least 32 characters, that `CryptoService` mixes into every password hash it
+   * writes, so that a copy of the database alone cannot be used to test candidate passwords. Hashes
+   * written before it was set still verify.
+   *
+   * It must not be `SECRET_KEY`, which can be rotated without losing data. Keep a copy of it outside the
+   * database: changing or losing it invalidates every password hashed with it, and since a changed
+   * pepper cannot be told from a wrong password, those users simply fail to sign in.
+   */
+  HASH_PEPPER: z.string().min(32).optional(),
   /** enable log-level logs (default = true in development or production, false in tests) */
   LOG: $BooleanLike.optional(),
   NODE_ENV: z.enum(['development', 'production', 'test']),
