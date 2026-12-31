@@ -91,7 +91,7 @@
     "commander": "^14.0.2",
     "es-module-lexer": "^2.0.0",
     "esbuild": "^0.27.2",
-    "nodemailer": "^7.0.12",
+    "nodemailer": "^10.1.4",
     "oxc-resolver": "^11.24.2",
     "serialize-error": "^13.0.1",
     "supertest": "^7.2.2",
